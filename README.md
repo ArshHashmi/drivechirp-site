@@ -1,16 +1,30 @@
 # drivechirp.com
 
-Static site: upload this whole folder to any static host (Cloudflare Pages, Netlify, Vercel, GitHub Pages)
-and point drivechirp.com at it. No build step.
+Static site with no build step. Upload this whole folder to any static host (Cloudflare Pages, Netlify, Vercel,
+GitHub Pages) and point drivechirp.com at it. Pages live in folders, so the addresses are clean:
+`/`, `/support`, `/get`, `/privacy`, `/terms`, `/safety`, `/health-data` (and `404.html` for anything else).
 
-- `index.html`, `support.html`: written by hand.
-- `privacy.html`, `terms.html`, `safety.html`, `health-data.html`: generated from the app's own legal text.
-- After changing `src/features/legal/documents.ts` (or the header/footer in `scripts/legal-pages.mjs`), run
-  `npm run legal:pages`. It rewrites the legal pages and the `<!-- site:… -->` blocks in the hand-written pages.
+## The App Store link
 
-At launch, put the App Store URL on every `data-app-store` link in `index.html` (two of them), remove their
-`aria-disabled`, and change "Coming soon to iPhone" to "Download on the App Store". The header's "Get the app"
-button already points at the download section.
+Every "Get the app" button goes to **`/get`**. That's also the link to use in bios and posts. At launch, open
+`get/index.html`, uncomment the `<meta http-equiv="refresh">` line, and paste in the App Store URL. `/get` then
+sends people straight to the App Store. Until then it shows a "coming to the App Store" page.
 
-App Store Connect: Privacy Policy URL `https://drivechirp.com/privacy.html`, Support URL
-`https://drivechirp.com/support.html`, Terms (EULA) `https://drivechirp.com/terms.html`.
+## Legal pages
+
+`/privacy`, `/terms`, `/safety` and `/health-data` are the app's own legal text, word for word, wrapped in the
+site's header and footer. When the text changes in the app, regenerate the pages there (`npm run legal:pages`),
+then rebuild here:
+
+    node scripts/website.mjs "<folder with the generated pages>"   # defaults to ~/Desktop/Chirp legal pages
+
+The same script stamps the shared header, footer and company details into every page.
+
+## Rules this site keeps
+
+- No analytics, pixels, session replay, chat widgets or third-party embeds, and fonts are served from this
+  folder. The Privacy Policy promises this. Keep it that way.
+- WCAG 2.1 AA: alt text on every image, 4.5:1 text contrast, visible focus, a skip link, labelled controls,
+  and the hero animation stops for reduced motion.
+- Real prices only (no "was" prices), no "unlimited voice", no phones in a driver's hand, no speeding.
+- `hero.js` draws the animated map in the hero; the names and cars in it are examples, and the caption says so.
