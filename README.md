@@ -1,8 +1,16 @@
 # drivechirp.com
 
-Static site with no build step. Upload this whole folder to any static host (Cloudflare Pages, Netlify, Vercel,
-GitHub Pages) and point drivechirp.com at it. Pages live in folders, so the addresses are clean:
+Static site with no build step. Pages live in folders, so the addresses are clean:
 `/`, `/support`, `/get`, `/privacy`, `/terms`, `/safety`, `/health-data` (and `404.html` for anything else).
+
+## Publishing
+
+It's hosted on GitHub Pages from the public repo `ArshHashmi/drivechirp-site` (branch `main`), which holds only
+this folder. `CNAME` sets the domain. To publish changes, run this from the app repo after committing:
+
+    git push https://github.com/ArshHashmi/drivechirp-site.git "$(git subtree split --prefix=website)":main
+
+The live site updates about a minute later.
 
 ## The App Store link
 
