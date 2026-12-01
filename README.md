@@ -6,11 +6,18 @@ Static site with no build step. Pages live in folders, so the addresses are clea
 ## Publishing
 
 It's hosted on GitHub Pages from the public repo `ArshHashmi/drivechirp-site` (branch `main`), which holds only
-this folder. `CNAME` sets the domain. To publish changes, run this from the app repo after committing:
+this folder. `CNAME` sets the domain; HTTPS is enforced (Let's Encrypt, renewed by GitHub). `main` is protected
+(no force pushes), so each publish is a new commit on top of what's live. From the app repo, after committing:
 
-    git push https://github.com/ArshHashmi/drivechirp-site.git "$(git subtree split --prefix=website)":main
+    SITE=https://github.com/ArshHashmi/drivechirp-site.git
+    git fetch "$SITE" main
+    TREE=$(git rev-parse "$(git subtree split --prefix=website)^{tree}")
+    git push "$SITE" "$(git commit-tree "$TREE" -p FETCH_HEAD -m "Publish website")":refs/heads/main
 
-The live site updates about a minute later.
+The live site updates about a minute later (pages are cached for up to 10 minutes).
+
+DNS (Namecheap, BasicDNS): four A records on `@` to 185.199.108.153, .109.153, .110.153 and .111.153, and a
+CNAME `www` to `arshhashmi.github.io.`. Leave the MX and SPF records alone: they run email forwarding.
 
 ## The App Store link
 
