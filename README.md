@@ -11,8 +11,7 @@ this folder. `CNAME` sets the domain; HTTPS is enforced (Let's Encrypt, renewed 
 
     SITE=https://github.com/ArshHashmi/drivechirp-site.git
     git fetch "$SITE" main
-    TREE=$(git rev-parse "$(git subtree split --prefix=website)^{tree}")
-    git push "$SITE" "$(git commit-tree "$TREE" -p FETCH_HEAD -m "Publish website")":refs/heads/main
+    git push "$SITE" "$(git commit-tree HEAD:website -p FETCH_HEAD -m "Publish website")":refs/heads/main
 
 The live site updates about a minute later (pages are cached for up to 10 minutes).
 
