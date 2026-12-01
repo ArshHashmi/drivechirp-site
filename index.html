@@ -28,7 +28,8 @@
 <!-- site:jsonld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Hashworks Development LLC","url":"https://drivechirp.com","email":"support@drivechirp.com","telephone":"(347) 926-3242","address":{"@type":"PostalAddress","streetAddress":"418 Broadway, Ste N","addressLocality":"Albany","addressRegion":"NY","postalCode":"12207","addressCountry":"US"}},{"@type":"MobileApplication","name":"Chirp: Proximity Chat for Cars","operatingSystem":"iOS","applicationCategory":"SocialNetworkingApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Hashworks Development LLC"}}]}</script>
 <!-- /site:jsonld -->
-<script src="/js/hero.js" defer></script>
+<script src="/js/demo.js" defer></script>
+<script src="/js/story.js" defer></script>
 <script src="/js/range.js" defer></script>
 </head>
 <body>
@@ -62,49 +63,98 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-top">
-      <h1 class="display" id="hero-title">Proximity chat<br> for cars</h1>
-      <div class="hero-side">
-        <p class="lead">See the cars around you on a live map. Hold to talk and every driver in range hears you. Your music keeps playing.</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="/get">Get the app</a>
-          <a class="btn btn-secondary" href="#how">How it works</a>
-        </div>
-        <p class="fine">Coming soon to the App Store. iPhone, with CarPlay audio. 18+, US only.</p>
+  <section class="hero2" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title">Proximity chat<br> for cars</h1>
+      <p class="lead">Talk to the drivers around you, hands-free. Your music keeps playing.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/get">Get the app</a>
+        <a class="btn btn-secondary" href="#story">See how it works</a>
       </div>
     </div>
-    <div class="wrap">
-      <figure class="hero-map" data-hero-map>
-        <canvas role="img" aria-label="Animated map: your car drives up a highway inside a green talk radius. Nearby cars show name tags while they're in range, and a red ring marks whoever is talking."></canvas>
-        <div class="map-chip map-chip-top" aria-hidden="true"><i></i>Public<span class="sep"></span><b class="num" data-in-range>0</b>&nbsp;in range</div>
-        <div class="map-chip map-chip-bottom" aria-hidden="true"><i></i><span data-talking>Hold to talk</span></div>
-        <div class="map-chip map-chip-radius" aria-hidden="true">0.5 mi talk radius</div>
-      </figure>
-      <p class="caption">Illustration. Names and cars are examples.</p>
+    <div class="hero-stage">
+      <div class="device" data-demo>
+        <div class="device-frame"><span class="device-volume v1"></span><span class="device-volume v2"></span>
+          <div class="device-bezel"><div class="device-screen" role="img" aria-label="Chirp’s map screen: you tap Go live, your green talk radius opens, nearby drivers’ name tags appear, and a red ring shows who is talking.">
+            <div class="demo" aria-hidden="true">
+              <canvas></canvas>
+              <div class="d-status"><span>9:41</span><span class="d-icons">
+                <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="8" width="3.2" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3.2" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3.2" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3.2" height="12" rx="1" fill="#fff"/></svg>
+                <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 11.5l2.4-2.9a3.4 3.4 0 00-4.8 0zM3.6 5.7l1.6 1.9a5 5 0 016.6 0l1.6-1.9a7.6 7.6 0 00-9.8 0zM1 2.6l1.6 1.9a9.2 9.2 0 0111.8 0L16 2.6a11.8 11.8 0 00-15 0z" fill="#fff"/></svg>
+                <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity="0.45"/><rect x="2" y="2" width="20" height="9" rx="2.2" fill="#fff"/><path d="M25 4.5v4a2 2 0 000-4z" fill="#fff" fill-opacity="0.45"/></svg>
+              </span></div>
+              <div class="d-island"></div>
+              <span class="d-btn" data-pos="profile"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="#fff"/><path d="M3.5 21c.8-4.4 4.2-6.6 8.5-6.6s7.7 2.2 8.5 6.6z" fill="#fff"/></svg></span>
+              <span class="d-search"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M15.5 15.5L21 21" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>Where to?</span>
+              <span class="d-btn" data-pos="circles"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3.3" fill="#fff"/><circle cx="16" cy="9" r="3.3" fill="#fff"/><path d="M2.5 19c.6-3.3 3-5 6-5s5.4 1.7 6 5zM12.2 14.6a6.4 6.4 0 013.8-.6c3 0 5.4 1.7 6 5h-7.6c-.3-1.7-1-3.2-2.2-4.4z" fill="#fff"/></svg></span>
+              <span class="d-avatar"><img src="/img/demo-avatar.jpg" width="120" height="120" alt=""></span>
+              <span class="d-btn sm" data-pos="compass"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 12l9-3.2L21 12l-9 3.2z" fill="#e5484d"/><path d="M12 8.8L21 12l-9 3.2z" fill="#fff"/></svg></span>
+              <span class="d-btn sm" data-pos="music"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M9 18.5V5.5l11-2.5v12.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18.5" r="3" fill="#fff"/><circle cx="17.5" cy="15.5" r="3" fill="#fff"/></svg></span>
+              <div class="d-pill" data-pill>
+                <span class="d-eye"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="#b3b3b3" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#b3b3b3"/><path d="M4 20L20 4" stroke="#2a2a2a" stroke-width="4"/><path d="M4 20L20 4" stroke="#b3b3b3" stroke-width="2" stroke-linecap="round"/></svg></span>
+                <span><b>You’re invisible</b><small>Nobody can see you</small></span>
+                <span class="d-go" data-go>Go live</span>
+              </div>
+              <div class="d-dock">
+                <div class="d-card d-public"><span class="d-ic"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.4" fill="#3ddc97"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14" fill="none" stroke="#3ddc97" stroke-width="2" stroke-linecap="round"/></svg></span><b>Join Public</b><small>Talk to drivers near you</small></div>
+                <div class="d-card"><span class="d-ic"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="8.5" cy="9" r="3.3" fill="#fff"/><circle cx="16" cy="9" r="3.3" fill="#fff"/><path d="M2.5 19c.6-3.3 3-5 6-5s5.4 1.7 6 5zM12.2 14.6a6.4 6.4 0 013.8-.6c3 0 5.4 1.7 6 5h-7.6c-.3-1.7-1-3.2-2.2-4.4z" fill="#fff"/></svg></span><b>Private Circles</b><small>Ride with your friends</small></div>
+              </div>
+              <div class="d-tabs">
+                <span><svg width="26" height="24" viewBox="0 0 26 24"><path d="M2 5l7-3 8 3 7-3v17l-7 3-8-3-7 3z" fill="#fff"/><path d="M9 2v17M17 5v17" stroke="#000" stroke-width="1.4"/></svg>Map</span>
+                <span><svg width="24" height="24" viewBox="0 0 24 24"><rect x="3" y="11" width="4.5" height="10" rx="1.2" fill="none" stroke="#a8a8a8" stroke-width="1.8"/><rect x="9.8" y="4" width="4.5" height="17" rx="1.2" fill="none" stroke="#a8a8a8" stroke-width="1.8"/><rect x="16.5" y="8" width="4.5" height="13" rx="1.2" fill="none" stroke="#a8a8a8" stroke-width="1.8"/></svg>Activity</span>
+                <span><svg width="26" height="24" viewBox="0 0 26 24"><path d="M5 12l2.2-5.5A2.5 2.5 0 019.5 5h7a2.5 2.5 0 012.3 1.5L21 12v6.5a1 1 0 01-1 1h-2a1 1 0 01-1-1V17H9v1.5a1 1 0 01-1 1H6a1 1 0 01-1-1zM5 12h16" fill="none" stroke="#a8a8a8" stroke-width="1.8" stroke-linejoin="round"/></svg>Garage</span>
+                <span><svg width="26" height="24" viewBox="0 0 26 24"><circle cx="9" cy="8" r="3.4" fill="none" stroke="#a8a8a8" stroke-width="1.8"/><circle cx="17.5" cy="8.5" r="2.8" fill="none" stroke="#a8a8a8" stroke-width="1.8"/><path d="M2.5 19.5c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M16 14.2c3.4-.4 6.4 1.3 7.2 5.3" fill="none" stroke="#a8a8a8" stroke-width="1.8" stroke-linecap="round"/></svg>Social</span>
+                <span><svg width="24" height="24" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 01-10 0zM7 5H3.5c0 3 1.5 5 4 5M17 5h3.5c0 3-1.5 5-4 5M12 14v4M8 21h8M9.5 18h5" fill="none" stroke="#a8a8a8" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>Leaderboard</span>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="section" id="how" aria-labelledby="how-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2" id="how-title">A CB radio, rebuilt for iPhone</h2>
-        <p class="lead">If you’ve used proximity chat in a game, you already know how it works. Now it’s the freeway.</p>
+  <section class="section" id="story" aria-label="What Chirp does">
+    <div class="wrap story" data-story>
+      <div class="story-steps">
+        <article class="story-step" data-story-step>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-map.jpg" width="660" height="1446" loading="lazy" alt="Chirp’s map, with buttons to join Public or open Private Circles"></div></div></div></div>
+          <h3>Talk to the car next to you</h3>
+          <p>Join Public and every driver inside your talk radius can hear you. Every car shows a real name.</p>
+        </article>
+        <article class="story-step" data-story-step>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-crew.jpg" width="660" height="1446" loading="lazy" alt="Four friends’ cars on one route to a shared destination"></div></div></div></div>
+          <h3>Roll out as a crew</h3>
+          <p>Your circle gets one private map with voice, chat and everyone’s ETA to the same place.</p>
+        </article>
+        <article class="story-step" data-story-step>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-talk.jpg" width="660" height="1446" loading="lazy" alt="The talk screen, with a large green microphone button"></div></div></div></div>
+          <h3>Hold to talk. Or just talk.</h3>
+          <p>Use the button like a walkie-talkie, or switch on Auto. Voice comes through your car, and your music keeps going.</p>
+        </article>
+        <article class="story-step" data-story-step>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-garage.jpg" width="660" height="1446" loading="lazy" alt="Picking a car and its paint color"></div></div></div></div>
+          <h3>Your car, your color</h3>
+          <p>Build the car everyone sees on the map. Paint, rims, tint, underglow.</p>
+        </article>
+        <article class="story-step" data-story-step>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-leaderboard.jpg" width="660" height="1446" loading="lazy" alt="A leaderboard ranking friends by distance driven"></div></div></div></div>
+          <h3>Every mile counts</h3>
+          <p>Stats, drive replays and a leaderboard for you and your friends.</p>
+        </article>
       </div>
-      <ol class="steps">
-        <li>
-          <h3>Go live when you want to</h3>
-          <p>Opening Chirp shares nothing. Join Public or your circle when you’re ready, and go invisible again in one tap.</p>
-        </li>
-        <li>
-          <h3>Hold to talk, or Auto</h3>
-          <p>Hold the button like a walkie-talkie, or turn on Auto and just speak. Voice plays through your car’s speakers.</p>
-        </li>
-        <li>
-          <h3>Whoever’s close hears you</h3>
-          <p>Pick a talk radius from 0.1 to half a mile. Every car shows a real name and username. Nobody is anonymous.</p>
-        </li>
-      </ol>
+      <div class="story-stage" aria-hidden="true">
+        <div class="device" data-story-device>
+          <div class="device-frame"><span class="device-volume v1"></span><span class="device-volume v2"></span>
+            <div class="device-bezel"><div class="device-screen">
+              <img class="is-on" data-story-screen src="/img/screen-map.jpg" width="660" height="1446" alt="">
+              <img data-story-screen src="/img/screen-crew.jpg" width="660" height="1446" loading="lazy" alt="">
+              <img data-story-screen src="/img/screen-talk.jpg" width="660" height="1446" loading="lazy" alt="">
+              <img data-story-screen src="/img/screen-garage.jpg" width="660" height="1446" loading="lazy" alt="">
+              <img data-story-screen src="/img/screen-leaderboard.jpg" width="660" height="1446" loading="lazy" alt="">
+            </div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -114,201 +164,104 @@
         <svg viewBox="0 0 1000 1000" role="img" aria-label="Map to scale, about 0.7 mile each way: you in the middle, a green talk radius around you, nearby drivers with name tags inside it, and dimmed drivers outside it."></svg>
       </div>
       <div class="range-controls">
-        <p class="kicker">Talk radius</p>
         <h2 class="h2" id="range-title">You choose how far your voice carries</h2>
-        <p class="lead mt-24">Drag to set your talk radius. Two drivers hear each other when each is inside the other’s radius.</p>
-        <div class="range-value" aria-hidden="true"><b data-range-value>0.3 mi</b><span>talk radius</span></div>
-        <label class="mt-24" for="radius">Talk radius, 0.1 to 0.5 mile</label>
+        <div class="range-value" aria-hidden="true"><b data-range-value>0.3 mi</b></div>
+        <label class="sr-only" for="radius">Talk radius, 0.1 to 0.5 mile</label>
         <input id="radius" type="range" min="0.1" max="0.5" step="0.05" value="0.3">
         <div class="range-ticks" aria-hidden="true"><span>0.1 mi</span><span>0.5 mi</span></div>
         <p class="range-out" data-range-out aria-live="polite"></p>
-        <ul class="range-legend">
-          <li><i></i>Inside your talk radius: drivers who can hear you</li>
-          <li><i class="see"></i>Dimmed: within about 1.2 miles, they see your car but can’t hear you</li>
-        </ul>
       </div>
     </div>
   </section>
 
-  <section class="section rule" id="modes" aria-labelledby="modes-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2" id="modes-title">Three ways to talk</h2>
-        <p class="lead">Talk to whoever’s around you, to your crew wherever they are, or to your whole club.</p>
-      </div>
-      <div class="modes">
-        <article class="mode">
-          <div class="mode-shot" aria-hidden="true"><div class="phone"><div class="phone-body"><img src="/img/screen-map.jpg" width="660" height="1446" loading="lazy" alt=""></div></div></div>
-          <div class="mode-body">
-            <h3>Public</h3>
-            <p>Proximity voice with the drivers around you, by distance. Real names on every car.</p>
-            <a class="link-arrow" href="/features#public">How Public works</a>
-          </div>
-        </article>
-        <article class="mode">
-          <div class="mode-shot" aria-hidden="true"><div class="phone"><div class="phone-body"><img src="/img/screen-crew.jpg" width="660" height="1446" loading="lazy" alt=""></div></div></div>
-          <div class="mode-body">
-            <h3>Circles</h3>
-            <p>Your crew on one private map, with voice, chat and one destination for everyone.</p>
-            <a class="link-arrow" href="/features#circles">How Circles work</a>
-          </div>
-        </article>
-        <article class="mode">
-          <div class="mode-shot" aria-hidden="true"><div class="phone"><div class="phone-body"><img src="/img/screen-social.jpg" width="660" height="1446" loading="lazy" alt=""></div></div></div>
-          <div class="mode-body">
-            <h3>Clubs</h3>
-            <p>A whole car club on Chirp: its own circle, updates, leaderboard and up to 200 members.</p>
-            <a class="link-arrow" href="/clubs">Chirp for clubs</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section rule" aria-labelledby="hands-title">
+  <section class="section rule" aria-labelledby="clubs-title">
     <div class="wrap split split-center">
       <div class="club-photo">
-        <img src="/img/photo-dashboard.jpg" srcset="/img/photo-dashboard-sm.jpg 760w, /img/photo-dashboard.jpg 1400w" sizes="(max-width: 860px) 92vw, 46vw" width="1400" height="1738" loading="lazy" alt="An iPhone in a dashboard mount at night, showing Chirp’s map with nearby drivers inside a green talk radius">
+        <img src="/img/photo-meet.jpg" srcset="/img/photo-meet-sm.jpg 760w, /img/photo-meet.jpg 1400w" sizes="(max-width: 860px) 92vw, 46vw" width="1400" height="1738" loading="lazy" alt="A parked car meet at night, with Chirp open on a phone">
       </div>
       <div>
-        <p class="kicker">Hands-free</p>
-        <h2 class="h2" id="hands-title">Eyes on the road. Music on.</h2>
-        <p class="lead mt-24">Chirp is built to be used without touching your phone. Your playlist keeps going and dips when someone talks.</p>
-        <dl class="points">
-          <div><dt>Hold to talk or Auto</dt><dd>One press, or just speak. Nothing to type while you drive.</dd></div>
-          <div><dt>CarPlay and Bluetooth audio</dt><dd>Voice plays through your car, and you talk through its mic.</dd></div>
-          <div><dt>Your music keeps playing</dt><dd>Spotify, Apple Music and podcasts dip when someone talks, then come back.</dd></div>
-          <div><dt>Typing locks while you move</dt><dd>Chat, search and the Garage wait until you’re parked, or a passenger unlocks them.</dd></div>
-        </dl>
+        <h2 class="h2" id="clubs-title">Bring the whole club</h2>
+        <p class="lead mt-24">One code, one channel, up to 200 members. Club updates, admins and a leaderboard of your own.</p>
+        <p class="mt-24"><a class="link-arrow" href="/clubs">Chirp for clubs</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section rule" aria-labelledby="compare-title">
+  <section class="section rule" aria-labelledby="privacy-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2" id="compare-title">Not another drive tracker</h2>
-        <p class="lead">Other driving apps log your miles. Group calls drop. Walkie-talkie apps don’t know where anyone is. Chirp is built around one thing: talking to the cars around you.</p>
-      </div>
-      <div class="table-wrap">
-        <table class="compare">
-          <thead>
-            <tr><th scope="col"><span class="sr-only">Feature</span></th><th scope="col" class="us">Chirp</th><th scope="col">Drive trackers</th><th scope="col">Group calls</th><th scope="col">Walkie-talkie apps</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Talk to drivers near you, by distance</th><td class="us"><span class="yes" aria-hidden="true">✓</span>Yes</td><td><span class="no" aria-hidden="true">–</span>No</td><td><span class="no" aria-hidden="true">–</span>No</td><td><span class="no" aria-hidden="true">–</span>Channels, not location</td></tr>
-            <tr><th scope="row">Your crew on a live map</th><td class="us"><span class="yes" aria-hidden="true">✓</span>Yes, with ETAs</td><td><span class="yes" aria-hidden="true">✓</span>Often</td><td><span class="no" aria-hidden="true">–</span>No</td><td><span class="no" aria-hidden="true">–</span>No</td></tr>
-            <tr><th scope="row">Made for the car</th><td class="us"><span class="yes" aria-hidden="true">✓</span>Hold to talk, Auto, CarPlay audio</td><td><span class="no" aria-hidden="true">–</span>No voice</td><td><span class="no" aria-hidden="true">–</span>Built for calls</td><td><span class="yes" aria-hidden="true">✓</span>Push to talk</td></tr>
-            <tr><th scope="row">Music keeps playing</th><td class="us"><span class="yes" aria-hidden="true">✓</span>Dips, then comes back</td><td><span class="no" aria-hidden="true">–</span>No voice</td><td><span class="no" aria-hidden="true">–</span>Varies</td><td><span class="no" aria-hidden="true">–</span>Varies</td></tr>
-            <tr><th scope="row">Drive stats and leaderboards</th><td class="us"><span class="yes" aria-hidden="true">✓</span>Yes</td><td><span class="yes" aria-hidden="true">✓</span>Yes</td><td><span class="no" aria-hidden="true">–</span>No</td><td><span class="no" aria-hidden="true">–</span>No</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="fine table-note">Compares typical apps in each category, not any one app. Features of other apps vary and change.</p>
-    </div>
-  </section>
-
-  <section class="section rule" id="privacy" aria-labelledby="privacy-title">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2" id="privacy-title">Private until you say so</h2>
-        <p class="lead">You decide who sees you, and when. The details are in our <a href="/privacy">Privacy Policy</a> and on <a href="/safety-center">Safety and privacy</a>.</p>
-      </div>
+      <h2 class="h2 section-head" id="privacy-title">Private until you say so</h2>
       <dl class="privacy-grid">
-        <div><dt>Invisible by default</dt><dd>Opening the app shares nothing. You choose to go live in Public or with a circle.</dd></div>
-        <div><dt>Voice is never recorded</dt><dd>It streams live to the people allowed to hear you, then it’s gone.</dd></div>
-        <div><dt>Privacy zones</dt><dd>Hide from Public near home, work or any place you pick.</dd></div>
-        <div><dt>Short memory</dt><dd>Drive paths are deleted after 7 days. Circle messages after 30.</dd></div>
-        <div><dt>No ads, no trackers</dt><dd>No ad or analytics trackers, in the app or on this site. We don’t sell your data.</dd></div>
-        <div><dt>Adults only</dt><dd>18 and over, with Apple’s age check, real names and usernames.</dd></div>
+        <div><dt>Invisible by default</dt><dd>Opening Chirp shares nothing. You choose when to go live, and who with.</dd></div>
+        <div><dt>Never recorded</dt><dd>Voice is live, then gone. Drive paths are deleted after 7 days.</dd></div>
+        <div><dt>Never sold</dt><dd>No ads, no trackers, and nothing sold to insurers, employers or advertisers.</dd></div>
       </dl>
     </div>
   </section>
 
   <section class="section rule" id="plans" aria-labelledby="plans-title">
     <div class="wrap">
-      <div class="section-head">
-        <h2 class="h2" id="plans-title">Free to talk, more when you want it</h2>
-        <p class="lead">Every plan includes Public proximity chat. Voice time resets every Monday. <a href="/pricing">Compare every feature</a>.</p>
-      </div>
+      <h2 class="h2 section-head" id="plans-title">Free to talk</h2>
       <div class="plans">
         <article class="plan">
           <h3 class="plan-name"><i class="dot-free"></i>Free</h3>
           <p class="plan-price num">$0</p>
-          <p class="plan-note">Free to download and talk.</p>
           <ul>
             <li>30 minutes of voice a week</li>
             <li>Talk to drivers around you</li>
-            <li>Join 1 circle, up to 6 people</li>
-            <li>Classic cars, ranks and badges</li>
+            <li>Join a friend’s circle</li>
           </ul>
         </article>
         <article class="plan">
           <h3 class="plan-name"><i class="dot-basic"></i>Basic</h3>
           <p class="plan-price num">$4.99<small>/month</small></p>
-          <p class="plan-note">Start your own crew.</p>
           <ul>
             <li>5 hours of voice a week</li>
-            <li>Lead 2 circles, up to 10 people</li>
-            <li>Drive replays from the last 24 hours</li>
-            <li>Metallic paint, rims and underglow</li>
-            <li>Satellite and 3D maps</li>
+            <li>Start your own circles</li>
+            <li>24-hour drive replays</li>
           </ul>
         </article>
         <article class="plan plan-featured">
           <h3 class="plan-name"><i class="dot-premium"></i>Premium</h3>
           <p class="plan-price num">$7.99<small>/month</small></p>
-          <p class="plan-note"><b>First month $0.99</b> for new subscribers.</p>
           <ul>
             <li>10 hours of voice a week</li>
-            <li>Lead 10 circles, up to 25 people</li>
-            <li>7 days of drive history</li>
-            <li>Premium cars: supercar, GT, formula car</li>
-            <li>Every finish and every map style</li>
+            <li>Premium cars and every map style</li>
+            <li>First month $0.99</li>
           </ul>
         </article>
         <article class="plan">
           <h3 class="plan-name"><i class="dot-club"></i>Club</h3>
           <p class="plan-price num">$3.99<small>/month</small></p>
-          <p class="plan-note">For club members. Running a club is $19.99 a year.</p>
           <ul>
             <li>Everything in Premium</li>
-            <li>10 hours of voice a week</li>
             <li>Your club’s circle and updates</li>
-            <li>Club leaderboard and badges</li>
+            <li>For members of a club</li>
           </ul>
         </article>
       </div>
-      <p class="fine plans-foot">Prices in US dollars. Subscriptions are bought through Apple and renew automatically until you cancel at least 24 hours before the period ends, in your iPhone’s Settings. The $0.99 first month is Apple’s introductory offer for new Premium subscribers, once per Apple ID, then $7.99 a month. See the <a href="/subscriptions">subscription terms</a>.</p>
+      <p class="fine plans-foot">Billed through Apple. Renews automatically until canceled in Settings at least 24 hours before the period ends. $0.99 first month for new Premium subscribers, once per Apple ID, then $7.99 a month. <a href="/pricing">Compare plans</a> · <a href="/subscriptions">Subscription terms</a></p>
     </div>
   </section>
 
   <section class="section rule" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-layout">
-      <div>
-        <h2 class="h2" id="faq-title">Questions</h2>
-        <p class="fine mt-24">More answers on <a href="/support">Support</a>.</p>
-      </div>
+      <h2 class="h2" id="faq-title">Questions</h2>
       <div class="faq">
-        <details><summary>Is Chirp free?</summary><p>Yes. It’s free to download and free to talk for 30 minutes a week. Basic, Premium and Club plans add more voice time, circles, cars and replays.</p></details>
-        <details><summary>Does Chirp record my voice?</summary><p>No. Voice is live only. It goes to the people allowed to hear you while you talk and is never stored.</p></details>
-        <details><summary>Can strangers see where I live?</summary><p>Only while you choose to share. Opening the app shares nothing, and privacy zones hide you from Public near home, work or anywhere you pick.</p></details>
-        <details><summary>How far away can I talk?</summary><p>In Public, up to half a mile. You pick your talk radius from 0.1 to 0.5 mile, and two drivers hear each other when each is inside the other’s radius. Drivers within about 1.2 miles can see your car on the map. Circles set to Always can talk from anywhere.</p></details>
-        <details><summary>Can I listen to music at the same time?</summary><p>Yes. Spotify, Apple Music, podcasts and other audio apps keep playing. Your music dips when someone talks, then comes back.</p></details>
-        <details><summary>Does it work with CarPlay?</summary><p>Yes, for audio. Once your iPhone is connected by CarPlay or Bluetooth, voice plays through your car’s speakers and you talk through its microphone.</p></details>
-        <details><summary>Is there an Android version?</summary><p>Not yet. Chirp is for iPhone, in the United States, for adults 18 and over.</p></details>
+        <details><summary>Is Chirp free?</summary><p>Yes. Free to download and free to talk for 30 minutes a week. Plans add more voice time, circles, cars and replays.</p></details>
+        <details><summary>Does Chirp record my voice?</summary><p>No. Voice is live only and never stored.</p></details>
+        <details><summary>Can strangers see where I live?</summary><p>Only while you choose to share. Privacy zones hide you from Public near home, work or anywhere you pick.</p></details>
+        <details><summary>How far away can I talk?</summary><p>Up to half a mile in Public. You set your talk radius from 0.1 to 0.5 mile. Circles set to Always can talk from anywhere.</p></details>
+        <details><summary>Who can use it?</summary><p>Adults 18 and over in the United States, on iPhone. CarPlay and Bluetooth audio are supported.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="section rule download" id="download" aria-labelledby="download-title">
+  <section class="section rule download" aria-labelledby="download-title">
     <div class="wrap">
       <img class="app-icon" src="/img/icon.jpg" width="256" height="256" alt="" loading="lazy">
       <h2 class="h2" id="download-title">Never drive alone again</h2>
-      <p class="lead">Coming soon to the App Store for iPhone. Free to download, free to talk.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/get">Get the app</a>
-        <a class="btn btn-secondary" href="/features">See every feature</a>
       </div>
     </div>
   </section>
@@ -321,8 +274,6 @@
     <div class="footer-grid">
       <div class="footer-about">
         <a class="brand" href="/" aria-label="Chirp, home"><img src="/img/icon.jpg" width="28" height="28" alt=""><span class="wordmark" aria-hidden="true">chirp.</span></a>
-        <p>Proximity chat for cars. Talk hands-free with the drivers around you and with your crew.</p>
-        <p class="footer-contact"><a href="mailto:support@drivechirp.com">support@drivechirp.com</a><br><a href="tel:+13479263242">(347) 926-3242</a></p>
       </div>
       <nav aria-label="Chirp">
         <h2>Chirp</h2>
@@ -330,6 +281,7 @@
           <li><a href="/features">Features</a></li>
           <li><a href="/clubs">Clubs</a></li>
           <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/safety-center">Safety</a></li>
           <li><a href="/get">Get the app</a></li>
         </ul>
       </nav>
@@ -339,36 +291,25 @@
           <li><a href="/about">About</a></li>
           <li><a href="/press">Press</a></li>
           <li><a href="/support">Support</a></li>
-          <li><a href="/safety-center">Safety and privacy</a></li>
+          <li><a href="mailto:support@drivechirp.com">Contact</a></li>
         </ul>
       </nav>
-      <nav aria-label="Policies">
-        <h2>Policies</h2>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
         <ul>
-          <li><a href="/terms">Terms of Service</a></li>
-          <li><a href="/privacy">Privacy Policy</a></li>
-          <li><a href="/safety">Safety Policy</a></li>
+          <li><a href="/terms">Terms</a></li>
+          <li><a href="/privacy">Privacy</a></li>
           <li><a href="/health-data">Consumer Health Data Privacy Policy</a></li>
-          <li><a href="/community-guidelines">Community guidelines</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="More">
-        <h2>More</h2>
-        <ul>
           <li><a href="/privacy-choices">Your privacy choices</a></li>
-          <li><a href="/subscriptions">Subscription terms</a></li>
-          <li><a href="/copyright">Copyright</a></li>
-          <li><a href="/cookies">Cookies and this site</a></li>
           <li><a href="/accessibility">Accessibility</a></li>
-          <li><a href="/law-enforcement">Law enforcement</a></li>
-          <li><a href="/legal">All legal</a></li>
+          <li><a href="/legal">All policies</a></li>
         </ul>
       </nav>
     </div>
     <div class="footer-note">
-      <p>Use Chirp hands-free, and never handle your phone while driving. Obey all traffic laws. Speed stats are for closed courses only. Chirp is for adults 18 and over in the United States. See the <a href="/safety">Safety Policy</a>.</p>
+      <p>Use Chirp hands-free. Never handle your phone while driving. 18+, US only. <a href="/safety">Safety Policy</a></p>
       <p>© 2026 Hashworks Development LLC · 418 Broadway, Ste N, Albany, NY 12207 · <a href="mailto:privacy@drivechirp.com">privacy@drivechirp.com</a></p>
-      <p>Apple, iPhone, CarPlay and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Spotify is a trademark of Spotify AB. Chirp isn’t affiliated with or endorsed by them. Chirp’s cars are original designs, not affiliated with any carmaker.</p>
+      <p>Apple, iPhone and CarPlay are trademarks of Apple Inc. Chirp isn’t affiliated with Apple or any carmaker.</p>
     </div>
   </div>
 </footer>
