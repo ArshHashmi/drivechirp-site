@@ -30,6 +30,7 @@
 <!-- /site:jsonld -->
 <script src="/js/motion.js" defer></script>
 <script src="/js/range.js" defer></script>
+<script src="/js/music.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -72,12 +73,12 @@
       </div>
     </div>
     <div class="hero-stage">
-      <div class="hero-float hero-float-l" aria-hidden="true"><span class="hf-wave"><i></i><i></i><i></i><i></i></span><span><b>Blake</b> is talking</span></div>
-      <div class="hero-float hero-float-r" aria-hidden="true"><span class="hf-dot"></span><span><b>Arroyo Seco Parkway</b> · 3 in your circle</span></div>
+      <div class="hero-float hero-float-l" aria-hidden="true"><span class="hf-wave"><i></i><i></i><i></i><i></i></span><span><b>Mia</b> is talking</span></div>
+      <div class="hero-float hero-float-r" aria-hidden="true"><span class="hf-dot"></span><span><b>Arroyo Seco Parkway</b> · 3 friends nearby</span></div>
       <div class="device device-hero" data-hero-device>
         <div class="device-frame"><span class="device-volume v1"></span><span class="device-volume v2"></span>
           <div class="device-bezel"><div class="device-screen">
-            <video data-auto muted loop playsinline preload="metadata" poster="/media/drive.jpg" width="720" height="1566" aria-label="Screen recording of Chirp: driving down the Arroyo Seco Parkway in Los Angeles with two friends from a circle, their cars and names moving on the live map."><source src="/media/drive.mp4" type="video/mp4"></video>
+            <video data-auto muted loop playsinline preload="metadata" poster="/media/drive.jpg" width="720" height="1566" aria-label="Screen recording of Chirp: driving down the Arroyo Seco Parkway in Los Angeles while three friends drive alongside and ahead, their cars and names moving on the live map."><source src="/media/drive.mp4" type="video/mp4"></video>
           </div></div>
         </div>
       </div>
@@ -88,7 +89,7 @@
     <div class="wrap story" data-story>
       <div class="story-steps">
         <article class="story-step" data-story-step>
-          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><video data-auto muted loop playsinline preload="none" poster="/media/public.jpg" width="600" height="1305" aria-label="Screen recording: driving in Public with nearby drivers on the map"><source src="/media/public.mp4" type="video/mp4"></video></div></div></div></div>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><video data-auto muted loop playsinline preload="none" poster="/media/public.jpg" width="600" height="1305" aria-label="Screen recording: the Join Public sheet with a 0.3 mile talk radius and three drivers in range on the map"><source src="/media/public.mp4" type="video/mp4"></video></div></div></div></div>
           <h3>Talk to the car next to you</h3>
           <p>Join Public and every driver inside your talk radius can hear you. Real names on every car.</p>
         </article>
@@ -129,6 +130,33 @@
       </div>
     </div>
   </section>
+  <section class="section" aria-labelledby="music-title">
+    <div class="wrap split split-center music">
+      <div>
+        <h2 class="h2" id="music-title">Listen uninterrupted</h2>
+        <p class="lead mt-24">Spotify, Apple Music, a podcast: it all keeps playing. When a friend talks, your music dips just enough to hear them, then comes right back.</p>
+        <fieldset class="duck" data-duck-control>
+          <legend>Lower music when someone talks</legend>
+          <div class="duck-options">
+            <label><input type="radio" name="duck" value="0.6"><span>A little</span></label>
+            <label><input type="radio" name="duck" value="0.35" checked><span>More</span></label>
+            <label><input type="radio" name="duck" value="0.12"><span>Most</span></label>
+          </div>
+        </fieldset>
+        <p class="fine mt-24">Works with CarPlay and Bluetooth. Voice plays through your car’s speakers.</p>
+      </div>
+      <div class="player" data-music aria-hidden="true">
+        <div class="np">
+          <span class="np-art"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 18.5V5.5l11-2.5v12.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18.5" r="3" fill="#fff"/><circle cx="17.5" cy="15.5" r="3" fill="#fff"/></svg></span>
+          <span class="np-text"><b>Night Drive</b><span>Your playlist</span></span>
+          <span class="np-live">Playing</span>
+        </div>
+        <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lvl"><span>Music</span><span class="lvl-track"><span class="lvl-fill"></span></span><span class="lvl-val num">100%</span></div>
+        <div class="np-voice"><span class="np-wave"><i></i><i></i><i></i><i></i><i></i></span><span><b>Mia</b> “Exit’s coming up on the right”</span></div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="range" aria-labelledby="range-title">
     <div class="wrap range" data-range>
@@ -159,30 +187,6 @@
           <figcaption><b>Friends, circles, clubs</b>Everyone you drive with, in one place.</figcaption>
         </figure>
       </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="clubs-title">
-    <div class="wrap split split-center">
-      <div class="club-photo">
-        <img src="/img/photo-meet.jpg" srcset="/img/photo-meet-sm.jpg 760w, /img/photo-meet.jpg 1400w" sizes="(max-width: 860px) 92vw, 46vw" width="1400" height="1738" loading="lazy" alt="A parked car meet at night, with Chirp open on a phone">
-      </div>
-      <div>
-        <h2 class="h2" id="clubs-title">Bring the whole club</h2>
-        <p class="lead mt-24">One code, one channel, up to 200 members. Club updates, admins and a leaderboard of your own.</p>
-        <p class="mt-24"><a class="link-arrow" href="/clubs">Chirp for clubs</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="privacy-title">
-    <div class="wrap">
-      <h2 class="h2 section-head" id="privacy-title">Private until you say so</h2>
-      <dl class="privacy-grid">
-        <div><dt>Invisible by default</dt><dd>Opening Chirp shares nothing. You choose when to go live, and who with.</dd></div>
-        <div><dt>Never recorded</dt><dd>Voice is live, then gone. Drive paths are deleted after 7 days.</dd></div>
-        <div><dt>Never sold</dt><dd>No ads, no trackers, and nothing sold to insurers, employers or advertisers.</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -231,25 +235,15 @@
     </div>
   </section>
 
-  <section class="section" id="faq" aria-labelledby="faq-title">
-    <div class="wrap faq-layout">
-      <h2 class="h2" id="faq-title">Questions</h2>
-      <div class="faq">
-        <details><summary>Is Chirp free?</summary><p>Yes. Free to download and free to talk for 30 minutes a week. Plans add more voice time, circles, cars and replays.</p></details>
-        <details><summary>Does Chirp record my voice?</summary><p>No. Voice is live only and never stored.</p></details>
-        <details><summary>Can strangers see where I live?</summary><p>Only while you choose to share. Privacy zones hide you from Public near home, work or anywhere you pick.</p></details>
-        <details><summary>How far away can I talk?</summary><p>Up to half a mile in Public. You set your talk radius from 0.1 to 0.5 mile. Circles set to Always can talk from anywhere.</p></details>
-        <details><summary>Who can use it?</summary><p>Adults 18 and over in the United States, on iPhone. CarPlay and Bluetooth audio are supported.</p></details>
+  <section class="section" aria-labelledby="clubs-title">
+    <div class="wrap split split-center">
+      <div class="club-photo">
+        <img src="/img/photo-meet.jpg" srcset="/img/photo-meet-sm.jpg 760w, /img/photo-meet.jpg 1400w" sizes="(max-width: 860px) 92vw, 46vw" width="1400" height="1738" loading="lazy" alt="A parked car meet at night, with Chirp open on a phone">
       </div>
-    </div>
-  </section>
-
-  <section class="section download" aria-labelledby="download-title">
-    <div class="wrap">
-      <img class="app-icon" src="/img/icon.jpg" width="256" height="256" alt="" loading="lazy">
-      <h2 class="h2" id="download-title">Never drive alone again</h2>
-      <div class="actions">
-        <a class="btn btn-primary" href="/get">Get the app</a>
+      <div>
+        <h2 class="h2" id="clubs-title">Bring the whole club</h2>
+        <p class="lead mt-24">One code, one channel, up to 200 members. Club updates, admins and a leaderboard of your own.</p>
+        <p class="mt-24"><a class="link-arrow" href="/clubs">Chirp for clubs</a></p>
       </div>
     </div>
   </section>
