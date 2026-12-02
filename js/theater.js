@@ -12,6 +12,7 @@
   const caps = [...root.querySelectorAll('[data-cap]')];
   const hud = root.querySelector('[data-hud]');
   const bg = root.querySelector('.theater-bg');
+  const fade = root.querySelector('[data-fade]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const wide = matchMedia('(min-width: 861px)');
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
@@ -23,7 +24,7 @@
   // Pose 0 is the hero; 1–5 are the features. The phone stays whole: only angles change, scale stays near 1.
   const POSES = {
     wide: [
-      { y: 0, s: 1, rx: 6, ry: -16, rz: 0 },
+      { y: 22, s: 1.38, rx: 4, ry: -10, rz: 0 },   // the hero: up close, only the top half shows
       { y: 0, s: 1, rx: 10, ry: 20, rz: -2 },
       { y: 0, s: 0.98, rx: 12, ry: -22, rz: 2 },
       { y: 0, s: 1, rx: 4, ry: 24, rz: -3 },
@@ -31,7 +32,7 @@
       { y: 0, s: 1, rx: 8, ry: 14, rz: 0 },
     ],
     narrow: [
-      { y: 0, s: 1, rx: 6, ry: -12, rz: 0 },
+      { y: 18, s: 1.3, rx: 4, ry: -8, rz: 0 },
       { y: 0, s: 1, rx: 8, ry: 14, rz: -2 },
       { y: 0, s: 0.98, rx: 10, ry: -16, rz: 2 },
       { y: 0, s: 1, rx: 4, ry: 16, rz: -2 },
@@ -39,7 +40,7 @@
       { y: 0, s: 1, rx: 6, ry: 10, rz: 0 },
     ],
   };
-  const P = { y: 0, s: 1, rx: 6, ry: -16, rz: 0 };
+  const P = { y: 22, s: 1.38, rx: 4, ry: -10, rz: 0 };
   const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
   let active = -1, raf = 0, visible = true;
   const t0 = performance.now();
@@ -63,7 +64,8 @@
     const n = caps.length; // features; the hero is step 0
     const step = Math.max(1, (r.height - innerHeight) / n);
     const p = clamp(-r.top / step, 0, n);
-    const i = Math.round(p);
+    // Leave the drive a little early, before the phone pulls back far enough to show its lower half.
+    const i = p < 0.35 ? 0 : Math.max(1, Math.round(p));
     if (i !== active) setActive(i);
 
     // Copy: hero at step 0, caption k at step k. Each holds near its step and slides/fades between.
@@ -79,6 +81,7 @@
     const heroness = 1 - smooth(clamp(p / 0.7, 0, 1));
     hud.style.opacity = heroness.toFixed(3);
     bg.style.opacity = (0.35 + 0.65 * heroness).toFixed(3);
+    fade.style.opacity = heroness.toFixed(3);
 
     // Phone: hold each pose through the middle of its step, swing between them.
     const poses = wide.matches ? POSES.wide : POSES.narrow;
@@ -86,7 +89,8 @@
     const f = smooth(clamp((p - a - 0.2) / 0.6, 0, 1));
     let moving = false;
     for (const k of Object.keys(P)) {
-      const goal = still.matches ? (k === 's' ? 1 : 0) : lerp(poses[a][k], poses[b][k], f);
+      // Reduced motion: no angles, but the hero still shows the top half and the features the whole phone.
+      const goal = still.matches && k.startsWith('r') ? 0 : lerp(poses[a][k], poses[b][k], f);
       P[k] = lerp(P[k], goal, still.matches ? 1 : 0.12);
       if (Math.abs(P[k] - goal) > 0.01) moving = true;
     }

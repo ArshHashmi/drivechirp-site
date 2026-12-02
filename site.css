@@ -381,7 +381,8 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 
 .has-theater .theater { height: calc(100svh + 5 * 80svh); }
 .has-theater .theater-sticky {
-  position: sticky; top: 60px; height: calc(100svh - 60px); overflow: hidden; padding: 0 var(--gutter); gap: 24px;
+  position: sticky; top: 60px; height: calc(100svh - 60px); overflow: hidden; max-width: none; gap: 24px;
+  padding: 0 max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
 }
 .has-theater .theater-copy { position: relative; z-index: 3; height: 100%; }
@@ -389,7 +390,9 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 .has-theater .t-caps { display: block; margin: 0; }
 .has-theater .t-cap { opacity: 0; visibility: hidden; }
 .has-theater .theater-stage { --w: min(29vw, calc((100svh - 116px) / 2.174)); z-index: 2; height: 100%; perspective: 1700px; }
-.has-theater .theater-stage .device { --w: inherit; will-change: transform; }
+.has-theater .theater-stage .device { --w: inherit; will-change: transform; transform-origin: 50% 0; }
+.theater-fade { display: none; }
+.has-theater .theater-fade { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none; background: linear-gradient(rgba(18, 18, 18, 0), var(--bg) 80%); }
 
 /* Background: a fine grid and radar rings around the phone (proximity), fading toward the edges. */
 .has-theater .theater-bg { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
@@ -397,9 +400,9 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
   content: ''; position: absolute; inset: 0;
   background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
   background-size: 48px 48px; background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 60% 70% at 75% 50%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 60% 70% at 75% 50%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 70% at 69% 50%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 50% 70% at 69% 50%, #000 10%, transparent 70%);
 }
-.radar { position: absolute; left: 75%; top: 50%; width: min(118svh, 62vw); transform: translate(-50%, -50%); overflow: visible; }
+.radar { position: absolute; left: calc(50% + min(25%, (var(--wrap) - 2 * var(--gutter)) / 4 + 6px)); top: 50%; width: min(118svh, 62vw); transform: translate(-50%, -50%); overflow: visible; }
 .radar circle { fill: none; stroke: rgba(61, 220, 151, 0.16); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .radar circle:nth-child(3), .radar circle:nth-child(4) { stroke: rgba(61, 220, 151, 0.08); }
 .radar line { stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -413,12 +416,9 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
   background: rgba(18, 18, 18, 0.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
 }
 .hud-tag b { color: var(--text); font-weight: 700; }
-.hud-tag::after { content: ''; position: absolute; top: 50%; width: 30px; height: 1px; background: rgba(61, 220, 151, 0.55); }
-.hud-a, .hud-b, .hud-e { right: calc(50% + var(--w) / 2 + 30px); }
-.hud-a::after, .hud-b::after, .hud-e::after { left: 100%; }
-.hud-c, .hud-d { left: calc(50% + var(--w) / 2 + 30px); }
-.hud-c::after, .hud-d::after { right: 100%; }
-.hud-a { top: 24%; } .hud-b { top: 44%; } .hud-e { top: 74%; } .hud-c { top: 32%; } .hud-d { top: 58%; }
+.hud-a, .hud-e { right: calc(50% + var(--w) * 0.69 - 46px); }
+.hud-b, .hud-c, .hud-d { left: calc(50% + var(--w) * 0.69 - 46px); }
+.hud-a { top: 16%; } .hud-e { top: 78%; } .hud-b { top: 26%; } .hud-c { top: 42%; } .hud-d { top: 58%; }
 .hud-live { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.2); animation: livedot 1.6s ease-in-out infinite; }
 @keyframes livedot { 50% { box-shadow: 0 0 0 6px rgba(61, 220, 151, 0); } }
 
