@@ -28,8 +28,7 @@
 <!-- site:jsonld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Hashworks Development LLC","url":"https://drivechirp.com","email":"support@drivechirp.com","telephone":"(347) 926-3242","address":{"@type":"PostalAddress","streetAddress":"418 Broadway, Ste N","addressLocality":"Albany","addressRegion":"NY","postalCode":"12207","addressCountry":"US"}},{"@type":"MobileApplication","name":"Chirp: Proximity Chat for Cars","operatingSystem":"iOS","applicationCategory":"SocialNetworkingApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Hashworks Development LLC"}}]}</script>
 <!-- /site:jsonld -->
-<script src="/js/motion.js" defer></script>
-<script src="/js/range.js" defer></script>
+<script src="/js/theater.js" defer></script>
 <script src="/js/music.js" defer></script>
 </head>
 <body>
@@ -63,68 +62,73 @@
 
 <main id="main">
 
-  <section class="hero2" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 id="hero-title">Proximity chat<br> for cars</h1>
-      <p class="lead">Talk to the drivers around you, hands-free. Your music keeps playing.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/get">Get the app</a>
-        <a class="btn btn-secondary" href="#story">See how it works</a>
+  <section class="theater" data-theater aria-labelledby="hero-title">
+    <div class="theater-sticky">
+      <div class="theater-bg" aria-hidden="true">
+        <svg class="radar" viewBox="-500 -500 1000 1000" preserveAspectRatio="xMidYMid meet">
+          <circle r="140"/><circle r="230"/><circle r="320"/><circle r="410"/>
+          <circle class="radar-ping" r="140"/>
+          <line x1="-480" y1="0" x2="480" y2="0"/><line x1="0" y1="-480" x2="0" y2="480"/>
+        </svg>
       </div>
-    </div>
-    <div class="hero-stage">
-      <div class="hero-float hero-float-l" aria-hidden="true"><span class="hf-wave"><i></i><i></i><i></i><i></i></span><span><b>Mia</b> is talking</span></div>
-      <div class="hero-float hero-float-r" aria-hidden="true"><span class="hf-dot"></span><span><b>Arroyo Seco Parkway</b> · 3 friends nearby</span></div>
-      <div class="hero-crop"><div class="device device-hero" data-hero-device>
-        <div class="device-frame"><span class="device-volume v1"></span><span class="device-volume v2"></span>
-          <div class="device-bezel"><div class="device-screen">
-            <video data-auto muted loop playsinline preload="metadata" poster="/media/drive.jpg" width="720" height="1566" aria-label="Screen recording of Chirp: driving live in Public down the Arroyo Seco Parkway in Los Angeles, a green talk radius around you, one friend alongside and two ahead, their cars and names moving on the map."><source src="/media/drive.mp4" type="video/mp4"></video>
-          </div></div>
+
+      <div class="theater-copy">
+        <div class="t-hero" data-hero-copy>
+          <h1 id="hero-title">Proximity chat<br> for cars</h1>
+          <p class="lead">Talk to the drivers around you, hands-free. Your music keeps playing.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/get">Get the app</a>
+            <a class="btn btn-secondary" href="#features">See how it works</a>
+          </div>
+        </div>
+        <div id="features" class="t-caps">
+          <article class="t-cap" data-cap>
+            <h2>Talk to the car next to you</h2>
+            <p>Join Public and every driver inside your talk radius can hear you. Real names on every car.</p>
+          </article>
+          <article class="t-cap" data-cap>
+            <h2>Roll out as a crew</h2>
+            <p>One private map for your circle, with voice, chat and everyone’s ETA to the same place.</p>
+          </article>
+          <article class="t-cap" data-cap>
+            <h2>Hold to talk. Or just talk.</h2>
+            <p>Press the button like a walkie-talkie, or switch on Auto. Whoever’s talking lights up on the map.</p>
+          </article>
+          <article class="t-cap" data-cap>
+            <h2>Your car, your color</h2>
+            <p>Build the car everyone sees on the map. Paint, rims, tint, underglow.</p>
+          </article>
+          <article class="t-cap" data-cap>
+            <h2>Every mile counts</h2>
+            <p>Stats, drive replays, ranks and badges for every drive.</p>
+          </article>
         </div>
       </div>
-    </div></div>
-  </section>
 
-  <section class="story3" id="story" data-story aria-label="What Chirp does">
-    <div class="story3-sticky">
-      <div class="story3-captions">
-        <article class="story3-cap" data-story-step>
-          <h3>Talk to the car next to you</h3>
-          <p>Join Public and every driver inside your talk radius can hear you. Real names on every car.</p>
-        </article>
-        <article class="story3-cap" data-story-step>
-          <h3>Roll out as a crew</h3>
-          <p>One private map for your circle, with voice, chat and everyone’s ETA to the same place.</p>
-        </article>
-        <article class="story3-cap" data-story-step>
-          <h3>Hold to talk. Or just talk.</h3>
-          <p>Press the button like a walkie-talkie, or switch on Auto. Whoever’s talking lights up on the map.</p>
-        </article>
-        <article class="story3-cap" data-story-step>
-          <h3>Your car, your color</h3>
-          <p>Build the car everyone sees on the map. Paint, rims, tint, underglow.</p>
-        </article>
-        <article class="story3-cap" data-story-step>
-          <h3>Every mile counts</h3>
-          <p>Stats, drive replays, ranks and badges for every drive.</p>
-        </article>
-        <div class="story3-rail" aria-hidden="true"><i data-story-tick></i><i data-story-tick></i><i data-story-tick></i><i data-story-tick></i><i data-story-tick></i></div>
-      </div>
-      <div class="story3-stage">
-        <div class="device" data-story-device>
+      <div class="theater-stage">
+        <div class="hud" data-hud aria-hidden="true">
+          <span class="hud-tag hud-a"><i class="hud-live"></i>Live · Public</span>
+          <span class="hud-tag hud-b">Talk radius <b>0.1 mi</b></span>
+          <span class="hud-tag hud-c"><b>3</b> friends in range</span>
+          <span class="hud-tag hud-d"><b>49</b> mph</span>
+          <span class="hud-tag hud-e">34.0917° N · 118.2063° W</span>
+        </div>
+        <div class="device" data-device>
           <div class="device-frame"><span class="device-volume v1"></span><span class="device-volume v2"></span>
-            <div class="device-bezel"><div class="device-screen" role="img" aria-label="Screen recordings of Chirp for each feature: Public with drivers in range, a circle driving together, friends talking, the Garage and Activity.">
-              <video class="is-on" data-story-clip muted loop playsinline preload="metadata" poster="/media/public.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/public.mp4" type="video/mp4"></video>
-              <video data-story-clip muted loop playsinline preload="none" poster="/media/circle.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/circle.mp4" type="video/mp4"></video>
-              <video data-story-clip muted loop playsinline preload="none" poster="/media/talk.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/talk.mp4" type="video/mp4"></video>
-              <video data-story-clip muted loop playsinline preload="none" poster="/media/garage.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/garage.mp4" type="video/mp4"></video>
-              <video data-story-clip muted loop playsinline preload="none" poster="/media/activity.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/activity.mp4" type="video/mp4"></video>
+            <div class="device-bezel"><div class="device-screen" role="img" aria-label="Screen recordings of Chirp: driving live in Public down the Arroyo Seco Parkway with three friends nearby, then each feature in turn.">
+              <video class="is-on" data-clip muted loop playsinline autoplay preload="auto" poster="/media/drive.jpg" width="720" height="1566" aria-hidden="true"><source src="/media/drive.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" poster="/media/public.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/public.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" poster="/media/circle.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/circle.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" poster="/media/talk.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/talk.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" poster="/media/garage.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/garage.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" poster="/media/activity.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/activity.mp4" type="video/mp4"></video>
             </div></div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
   <section class="section" aria-labelledby="music-title">
     <div class="wrap split split-center music">
       <div>
@@ -140,32 +144,14 @@
         </fieldset>
         <p class="fine mt-24">Works with CarPlay and Bluetooth. Voice plays through your car’s speakers.</p>
       </div>
-      <div class="player" data-music aria-hidden="true">
-        <div class="np">
-          <span class="np-art"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 18.5V5.5l11-2.5v12.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6.5" cy="18.5" r="3" fill="#fff"/><circle cx="17.5" cy="15.5" r="3" fill="#fff"/></svg></span>
-          <span class="np-text"><b>Night Drive</b><span>Your playlist</span></span>
-          <span class="np-live">Playing</span>
-        </div>
-        <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="lvl"><span>Music</span><span class="lvl-track"><span class="lvl-fill"></span></span><span class="lvl-val num">100%</span></div>
-        <div class="np-voice"><span class="np-wave"><i></i><i></i><i></i><i></i><i></i></span><span><b>Mia</b> “Exit’s coming up on the right”</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="range" aria-labelledby="range-title">
-    <div class="wrap range" data-range>
-      <div class="range-stage">
-        <svg viewBox="0 0 1000 1000" role="img" aria-label="Map to scale, about 0.7 mile each way: you in the middle, a green talk radius around you, nearby drivers with name tags inside it, and dimmed drivers outside it."></svg>
-      </div>
-      <div class="range-controls">
-        <h2 class="h2" id="range-title">You choose how far your voice carries</h2>
-        <div class="range-value" aria-hidden="true"><b data-range-value>0.3 mi</b></div>
-        <label class="sr-only" for="radius">Talk radius, 0.1 to 0.5 mile</label>
-        <input id="radius" type="range" min="0.1" max="0.5" step="0.05" value="0.3">
-        <div class="range-ticks" aria-hidden="true"><span>0.1 mi</span><span>0.5 mi</span></div>
-        <p class="range-out" data-range-out aria-live="polite"></p>
-      </div>
+      <figure class="mixer" data-mixer>
+        <canvas role="img" aria-label="Two audio tracks scrolling past: your music, and a friend’s voice. Each time the friend talks, the music track dips, then comes back up."></canvas>
+        <figcaption class="mixer-legend" aria-hidden="true">
+          <span><i class="lg-music"></i>Night Drive · your playlist</span>
+          <span><i class="lg-voice"></i>Mia · “Exit’s coming up on the right”</span>
+          <span class="mixer-gain num" data-gain>0 dB</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -174,11 +160,11 @@
       <h2 class="h2 section-head center-head" id="inside-title">Everything else, one tap away</h2>
       <div class="fan">
         <figure>
-          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><video data-auto muted loop playsinline preload="none" poster="/media/leaderboard.jpg" width="600" height="1305" aria-label="Screen recording: scrolling the leaderboard"><source src="/media/leaderboard.mp4" type="video/mp4"></video></div></div></div></div>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-leaderboard.jpg" width="660" height="1446" loading="lazy" alt="The leaderboard: friends ranked by distance driven, with their cars"></div></div></div></div>
           <figcaption><b>Leaderboards</b>Distance, drives and time, for this week or all time.</figcaption>
         </figure>
         <figure>
-          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><video data-auto muted loop playsinline preload="none" poster="/media/social.jpg" width="600" height="1305" aria-label="Screen recording: the Social tab with friends, circles and your club"><source src="/media/social.mp4" type="video/mp4"></video></div></div></div></div>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-social.jpg" width="660" height="1446" loading="lazy" alt="The Social tab: friends, circles, a club and a friend’s shared drive"></div></div></div></div>
           <figcaption><b>Friends, circles, clubs</b>Everyone you drive with, in one place.</figcaption>
         </figure>
       </div>
