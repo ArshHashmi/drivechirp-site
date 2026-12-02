@@ -10,7 +10,6 @@
   const clips = [...root.querySelectorAll('[data-clip]')];
   const heroCopy = root.querySelector('[data-hero-copy]');
   const caps = [...root.querySelectorAll('[data-cap]')];
-  const hud = root.querySelector('[data-hud]');
   const bg = root.querySelector('.theater-bg');
   const fade = root.querySelector('[data-fade]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -24,7 +23,7 @@
   // Pose 0 is the hero; 1–5 are the features. The phone stays whole: only angles change, scale stays near 1.
   const POSES = {
     wide: [
-      { y: 22, s: 1.38, rx: 4, ry: -10, rz: 0 },   // the hero: up close, only the top half shows
+      { y: 32, s: 1.22, rx: 4, ry: -10, rz: 0 },   // the hero: up close, only the top part shows
       { y: 0, s: 1, rx: 10, ry: 20, rz: -2 },
       { y: 0, s: 0.98, rx: 12, ry: -22, rz: 2 },
       { y: 0, s: 1, rx: 4, ry: 24, rz: -3 },
@@ -40,7 +39,7 @@
       { y: 0, s: 1, rx: 6, ry: 10, rz: 0 },
     ],
   };
-  const P = { y: 22, s: 1.38, rx: 4, ry: -10, rz: 0 };
+  const P = { y: 32, s: 1.22, rx: 4, ry: -10, rz: 0 };
   const ptr = { x: 0, y: 0, sx: 0, sy: 0 };
   let active = -1, raf = 0, visible = true;
   const t0 = performance.now();
@@ -75,7 +74,7 @@
     if (i !== active) setActive(i);
 
     // Copy: hero at step 0, caption k at step k. Each holds near its step and slides/fades between.
-    const [hold, ramp] = wide.matches ? [0.16, 0.32] : [0.26, 0.22];
+    const [hold, ramp] = [0.26, 0.22];
     const vis = (d) => 1 - smooth(clamp((Math.abs(d) - hold) / ramp, 0, 1));
     const place = (el, d) => {
       const o = vis(d);
@@ -86,14 +85,13 @@
     place(heroCopy, p);
     caps.forEach((c, k) => place(c, p - (k + 1)));
     const heroness = 1 - smooth(clamp(p / 0.7, 0, 1));
-    hud.style.opacity = heroness.toFixed(3);
     bg.style.opacity = (0.35 + 0.65 * heroness).toFixed(3);
     fade.style.opacity = heroness.toFixed(3);
 
     // Phone: hold each pose through the middle of its step, swing between them.
     const poses = wide.matches ? POSES.wide : POSES.narrow;
     const a = Math.floor(p), b = Math.min(n, a + 1);
-    const f = wide.matches ? smooth(clamp((p - a - 0.2) / 0.6, 0, 1)) : smooth(clamp((p - a - 0.3) / 0.4, 0, 1));
+    const f = smooth(clamp((p - a - 0.3) / 0.4, 0, 1));
     // Start loading the next clip once the visitor heads toward it.
     if (p - i > 0.12 && clips[i + 1]) load(clips[i + 1]);
     let moving = false;
@@ -116,11 +114,12 @@
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
 
-  // Phones: when a scroll comes to rest between two features, glide to the nearer one in the direction you were
-  // going, so the caption is always readable. Never while a finger is down; instant with reduced motion.
+  // When a scroll comes to rest between two features, glide to the nearer one in the direction you were
+  // going, so the caption is always readable (desktop waits a little longer, for trackpad momentum). Never while
+  // a finger is down; instant with reduced motion.
   let touching = false, lastY = scrollY, dir = 0, settleTimer = 0;
   function settle() {
-    if (wide.matches || touching) return;
+    if (touching) return;
     const r = root.getBoundingClientRect();
     const n = caps.length;
     const step = Math.max(1, (r.height - innerHeight) / n);
@@ -132,13 +131,13 @@
     if (Math.abs(scrollY - top) > 3) window.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' });
   }
   addEventListener('touchstart', () => { touching = true; }, { passive: true });
-  addEventListener('touchend', () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); }, { passive: true });
+  addEventListener('touchend', () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, wide.matches ? 260 : 160); }, { passive: true });
   addEventListener('scroll', () => {
     const y = scrollY;
     if (y !== lastY) dir = Math.sign(y - lastY);
     lastY = y;
     clearTimeout(settleTimer);
-    settleTimer = setTimeout(settle, 160);
+    settleTimer = setTimeout(settle, wide.matches ? 260 : 160);
   }, { passive: true });
 
   root.addEventListener('pointermove', (e) => {

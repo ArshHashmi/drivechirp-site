@@ -148,6 +148,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
 .plan-note b { color: var(--premium); font-weight: 600; }
 .plan ul { list-style: none; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: 15px; color: #dcdcdc; }
 .plans-foot { margin-top: 20px; max-width: 62em; }
+#plans .plans-foot { margin-left: auto; margin-right: auto; text-align: center; }
 
 /* FAQ */
 .faq-layout { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 32px; align-items: start; }
@@ -359,13 +360,16 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
    Without JavaScript: a plain hero (headline, then the phone with the drive) and the feature captions listed. */
 .theater { position: relative; }
 .theater-sticky { position: relative; max-width: var(--wrap); margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter); display: grid; gap: 32px; }
-.theater-bg, .hud { display: none; }
-.t-hero h1 { font-size: clamp(46px, 5.8vw, 90px); line-height: 0.94; letter-spacing: -0.046em; }
+.theater-bg { display: none; }
+.t-hero h1 { font-size: clamp(44px, 5.2vw, 76px); line-height: 0.95; letter-spacing: -0.046em; }
+@media (min-width: 861px) { .t-hero h1 { white-space: nowrap; } }
 .t-hero .lead { margin-top: 22px; }
 .t-hero .actions { margin-top: 30px; }
+.t-live { display: flex; align-items: center; gap: 10px; margin-top: 28px; font-size: 14px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.t-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); flex: none; }
 .t-caps { display: grid; gap: 22px; margin-top: 40px; }
-.t-cap h2 { font-size: clamp(32px, 3.7vw, 54px); line-height: 1.02; letter-spacing: -0.035em; }
-.t-cap p { margin-top: 14px; font-size: 18px; color: var(--dim); max-width: 25em; }
+.t-cap h2 { font-size: clamp(36px, 4.4vw, 66px); line-height: 1; letter-spacing: -0.038em; }
+.t-cap p { margin-top: 18px; font-size: 20px; line-height: 1.5; color: var(--dim); max-width: 23em; }
 .theater-stage { position: relative; display: grid; place-items: center; }
 .theater-stage .device { --w: 280px; }
 .theater .device-screen > video { opacity: 0; transition: opacity 420ms ease; }
@@ -375,7 +379,7 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 .has-theater .theater-sticky {
   position: sticky; top: 60px; height: calc(100svh - 60px); overflow: hidden; max-width: none; gap: 24px;
   padding: 0 max(var(--gutter), calc((100% - var(--wrap)) / 2 + var(--gutter)));
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center;
 }
 .has-theater .theater-copy { position: relative; z-index: 3; height: 100%; }
 .has-theater .t-hero, .has-theater .t-cap { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -50%; will-change: transform, opacity; }
@@ -389,31 +393,12 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 
 /* Background: a fine grid and radar rings around the phone (proximity), fading toward the edges. */
 .has-theater .theater-bg { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.theater-bg::before {
-  content: ''; position: absolute; inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 48px 48px; background-position: center;
-  -webkit-mask-image: radial-gradient(ellipse 50% 70% at 69% 50%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 50% 70% at 69% 50%, #000 10%, transparent 70%);
-}
 .radar { position: absolute; left: calc(50% + min(25%, (var(--wrap) - 2 * var(--gutter)) / 4 + 6px)); top: 50%; width: min(118svh, 62vw); transform: translate(-50%, -50%); overflow: visible; }
-.radar circle { fill: none; stroke: rgba(61, 220, 151, 0.16); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.radar circle:nth-child(3), .radar circle:nth-child(4) { stroke: rgba(61, 220, 151, 0.08); }
-.radar line { stroke: rgba(255, 255, 255, 0.05); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.radar circle { fill: none; stroke: rgba(61, 220, 151, 0.11); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.radar circle:nth-child(3), .radar circle:nth-child(4) { stroke: rgba(61, 220, 151, 0.05); }
+.radar line { stroke: rgba(255, 255, 255, 0.03); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .radar-ping { transform-box: fill-box; transform-origin: center; animation: ping 4.2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
 
-/* HUD: labels pointing at what's on the screen in the hero. */
-.has-theater .hud { display: block; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.hud-tag {
-  position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 8px;
-  font: 600 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); white-space: nowrap;
-  background: rgba(18, 18, 18, 0.74); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
-}
-.hud-tag b { color: var(--text); font-weight: 700; }
-.hud-a, .hud-e { right: calc(50% + var(--w) * 0.69 - 46px); }
-.hud-b, .hud-c, .hud-d { left: calc(50% + var(--w) * 0.69 - 46px); }
-.hud-a { top: 16%; } .hud-e { top: 78%; } .hud-b { top: 26%; } .hud-c { top: 42%; } .hud-d { top: 58%; }
-.hud-live { width: 7px; height: 7px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.2); animation: livedot 1.6s ease-in-out infinite; }
-@keyframes livedot { 50% { box-shadow: 0 0 0 6px rgba(61, 220, 151, 0); } }
 
 /* ── Listen uninterrupted: an audio-editor view of music ducking under a friend's voice (music.js) ─────────── */
 
@@ -452,12 +437,11 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
   .t-hero h1 { font-size: 42px; }
   .t-hero .lead { margin: 12px auto 0; font-size: 16px; max-width: 21em; }
   .t-hero .actions { justify-content: center; margin-top: 18px; }
+  .t-live { display: none; }
   .t-cap h2 { font-size: 30px; }
   .t-cap p { font-size: 16px; margin: 10px auto 0; max-width: 22em; }
   .has-theater .theater-stage { --w: min(86vw, 360px); align-items: start; padding-top: 1svh; }
   .radar { left: 50%; top: 62%; width: 150vw; }
-  .theater-bg::before { -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 62%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 80% 50% at 50% 62%, #000 10%, transparent 70%); }
-  .has-theater .hud { display: none; }
 
   .split, .range, .callouts { grid-template-columns: 1fr; }
   .split:not(.split-center) > :first-child { position: static; }
