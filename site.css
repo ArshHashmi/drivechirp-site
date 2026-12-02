@@ -358,7 +358,7 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 .hero2 .lead { margin: 22px auto 0; text-align: center; }
 .hero2 .actions { justify-content: center; margin-top: 30px; }
 .hero-stage { position: relative; margin-top: clamp(40px, 4.5vw, 56px); height: clamp(560px, 62vw, 760px); display: flex; justify-content: center; }
-.hero-stage .device { --w: clamp(270px, 30vw, 360px); position: absolute; top: 0; }
+.hero-stage .device { position: relative; }
 .hero-stage::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; z-index: 2; }
 
 /* ── Hero: the drive, on a phone that follows the pointer ──────────────────────────────────────────────────── */
@@ -380,25 +380,38 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes wave { 0%, 100% { height: 5px; } 50% { height: 14px; } }
 
-/* ── Feature story ─────────────────────────────────────────────────────────────────────────────────────────── */
-#story { padding: 0; }
-.story { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); max-width: 1000px; }
-.story-stage { position: sticky; top: 60px; height: calc(100svh - 60px); display: grid; place-items: center; perspective: 1800px; }
-.story-stage .device { --w: clamp(250px, 23vw, 300px); }
-.story-stage .device-screen > video { opacity: 0; transition: opacity 450ms ease; }
-.story-stage .device-screen > video.is-on { opacity: 1; }
-.story-rail { position: absolute; left: 0; top: 50%; transform: translateY(-50%); display: grid; gap: 8px; }
-.story-rail i { width: 3px; height: 26px; border-radius: 2px; background: #2e2e2e; transition: background-color 300ms ease; }
-.story-rail i.is-on { background: var(--brand); }
-.story-steps { padding: 14svh 0 20svh; }
-.story-step { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; max-width: 24em; }
-.story-step > .device { display: none; }
-.story-step h3 { font-size: clamp(28px, 2.8vw, 38px); line-height: 1.06; letter-spacing: -0.028em; transition: color 300ms ease; }
-.story-step p { margin-top: 12px; font-size: 17px; color: var(--dim); transition: color 300ms ease; }
-@media (min-width: 861px) {
-  .story-step:not(.is-on) h3 { color: #5c5c5c; }
-  .story-step:not(.is-on) p { color: #4a4a4a; }
+/* ── Feature story: one phone on a pinned stage, posed per feature (motion.js) ─────────────────────────────────
+   Without JavaScript it's a plain stack: captions, then the phone with the first clip. */
+.story3 { position: relative; }
+.story3-captions { display: grid; gap: 28px; padding: 56px var(--gutter); max-width: var(--wrap); margin: 0 auto; }
+.story3-cap h3 { font-size: clamp(30px, 3.5vw, 50px); line-height: 1.02; letter-spacing: -0.034em; }
+.story3-cap p { margin-top: 14px; font-size: 18px; color: var(--dim); max-width: 26em; }
+.story3-rail { display: none; }
+.story3-stage { display: grid; place-items: center; padding-bottom: 56px; }
+.story3-stage .device { --w: clamp(240px, 24vw, 320px); }
+.story3 .device-screen > video { opacity: 0; transition: opacity 420ms ease; }
+.story3 .device-screen > video.is-on { opacity: 1; }
+
+.has-story .story3 { height: calc(100svh + 5 * 78svh); }
+.has-story .story3-sticky {
+  position: sticky; top: 60px; height: calc(100svh - 60px); overflow: hidden;
+  max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter);
+  display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center;
 }
+.has-story .story3-sticky::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background: linear-gradient(transparent, var(--bg)); pointer-events: none; z-index: 3; }
+.has-story .story3-captions { position: relative; display: block; height: 15rem; padding: 0; margin: 0; z-index: 4; }
+.has-story .story3-cap { position: absolute; left: 0; top: 0; max-width: 28rem; opacity: 0; will-change: transform, opacity; }
+.has-story .story3-rail { display: flex; gap: 6px; position: absolute; left: 0; bottom: 0; }
+.story3-rail i { width: 26px; height: 3px; border-radius: 2px; background: #333; transition: background-color 300ms ease; }
+.story3-rail i.is-on { background: var(--brand); }
+.has-story .story3-stage { height: 100%; padding: 0; perspective: 1700px; perspective-origin: 50% 35%; }
+.has-story .story3-stage .device { --w: clamp(250px, 23vw, 320px); transform-origin: 50% 35%; will-change: transform; }
+
+/* ── Hero crop: the phone up close; only its top part (the map) shows ─────────────────────────────────────── */
+.hero-stage { --hw: clamp(280px, 28vw, 360px); height: calc(var(--hw) * 2.174 * 0.6); overflow: hidden; }
+.hero-crop { position: absolute; inset: 0; display: flex; justify-content: center; perspective: 1500px; perspective-origin: 50% 0; }
+.hero-crop .device-hero { --w: var(--hw); transform-origin: 50% 0; }
+.hero-stage::after { height: 34%; }
 
 /* ── Two phones, fanned ───────────────────────────────────────────────────────────────────────────────────── */
 .center-head { text-align: center; margin-left: auto; margin-right: auto; }
@@ -469,20 +482,22 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
   .help-nav { display: none; }
   .split, .range, .callouts { grid-template-columns: 1fr; }
   .split:not(.split-center) > :first-child { position: static; }
-  /* Phones: each step has its own phone, which swings into place in 3D as it reaches the middle (motion.js). */
-  .story { grid-template-columns: 1fr; gap: 0; }
-  .story-stage { display: none; }
-  .story-steps { padding: 4svh 0 0; }
-  .story-step { min-height: 0; align-items: center; text-align: center; max-width: none; padding: 0 0 min(14svh, 96px); perspective: 1400px; }
-  .story-step > .device { display: block; --w: min(66vw, 280px); margin-bottom: 28px; will-change: transform, opacity; }
-  .story-step h3 { font-size: 27px; }
-  .story-step p { font-size: 16px; max-width: 22em; margin-top: 8px; }
+  /* Phones: caption on top, the phone rises from the bottom and turns into a new angle for each feature. */
+  .has-story .story3 { height: calc(100svh + 5 * 70svh); }
+  .has-story .story3-sticky { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: start; text-align: center; }
+  .has-story .story3-captions { height: 9.6rem; margin-top: 4.5svh; }
+  .has-story .story3-cap { left: 0; right: 0; margin: 0 auto; max-width: 22rem; }
+  .story3-cap h3 { font-size: 29px; }
+  .story3-cap p { font-size: 16px; margin: 8px auto 0; }
+  .has-story .story3-rail { left: 50%; transform: translateX(-50%); }
+  .has-story .story3-stage { place-items: start center; padding-top: 3svh; perspective-origin: 50% 20%; }
+  .has-story .story3-stage .device { --w: min(70vw, 38svh, 300px); transform-origin: 50% 20%; }
   .hero-float { display: none; }
   .fan { gap: 12px; }
   .fan .device { --w: min(42vw, 200px); }
   .fan figcaption { font-size: 13px; }
   .fan figcaption b { font-size: 15px; }
-  .hero-stage { height: clamp(540px, 152vw, 660px); }
+  .hero-stage { --hw: min(78vw, 330px); }
   .page-hero-media { aspect-ratio: 4 / 3; border-radius: 16px; }
   .range-stage { max-width: 520px; }
 }
