@@ -2,10 +2,10 @@
    means go, Figtree in three weights, sentence case. Fonts are self-hosted; the site loads nothing from
    anyone else. Contrast is WCAG 2.1 AA: every text color here is at least 4.5:1 on the surfaces it sits on. */
 
-@font-face { font-family: Figtree; src: url(/fonts/Figtree_400Regular.ttf) format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: Figtree; src: url(/fonts/Figtree_600SemiBold.ttf) format('truetype'); font-weight: 600; font-display: swap; }
-@font-face { font-family: Figtree; src: url(/fonts/Figtree_700Bold.ttf) format('truetype'); font-weight: 700; font-display: swap; }
-@font-face { font-family: Sora; src: url(/fonts/Sora_600SemiBold.ttf) format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/Figtree_400Regular.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/Figtree_600SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/Figtree_700Bold.woff2) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Sora; src: url(/fonts/Sora_600SemiBold.woff2) format('woff2'); font-weight: 600; font-display: swap; }
 
 :root {
   color-scheme: dark;
@@ -354,14 +354,6 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 .fan figcaption b { display: block; color: var(--text); font-size: 17px; margin-bottom: 4px; }
 
 /* ── Music: keeps playing, dips when someone talks ─────────────────────────────────────────────────────────── */
-.duck { border: 0; padding: 0; margin: 28px 0 0; }
-.duck legend { font-size: 14px; font-weight: 600; color: var(--dim); margin-bottom: 10px; padding: 0; }
-.duck-options { display: inline-grid; grid-template-columns: repeat(3, auto); padding: 3px; border-radius: 12px; background: var(--raised); }
-.duck label { position: relative; cursor: pointer; }
-.duck input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.duck span { display: block; padding: 9px 18px; border-radius: 9px; font-size: 15px; font-weight: 600; color: var(--dim); transition: background-color 200ms ease, color 200ms ease; }
-.duck input:checked + span { background: #5a5a5a; color: var(--text); }
-.duck input:focus-visible + span { outline: 2px solid var(--brand); outline-offset: 2px; }
 
 /* ── Theater: the hero and the feature showcase on one pinned stage (theater.js) ──────────────────────────────
    Without JavaScript: a plain hero (headline, then the phone with the drive) and the feature captions listed. */
@@ -392,6 +384,7 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 .has-theater .theater-stage { --w: min(29vw, calc((100svh - 116px) / 2.174)); z-index: 2; height: 100%; perspective: 1700px; }
 .has-theater .theater-stage .device { --w: inherit; will-change: transform; transform-origin: 50% 0; }
 .theater-fade { display: none; }
+
 .has-theater .theater-fade { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 2; pointer-events: none; background: linear-gradient(rgba(18, 18, 18, 0), var(--bg) 80%); }
 
 /* Background: a fine grid and radar rings around the phone (proximity), fading toward the edges. */
@@ -423,14 +416,6 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 @keyframes livedot { 50% { box-shadow: 0 0 0 6px rgba(61, 220, 151, 0); } }
 
 /* ── Listen uninterrupted: an audio-editor view of music ducking under a friend's voice (music.js) ─────────── */
-.mixer { margin: 0; padding: 14px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05); width: 100%; }
-.mixer canvas { display: block; width: 100%; height: 250px; border-radius: 12px; background: #141414; }
-.mixer-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 14px; padding: 0 4px; font-size: 13px; color: var(--dim); }
-.mixer-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; vertical-align: -1px; }
-.lg-music { background: #e8e8e8; } .lg-voice { background: var(--talk); }
-.mixer-legend span { transition: color 250ms ease; }
-.mixer.is-talking .mixer-legend span:nth-child(2) { color: var(--text); }
-.mixer-gain { margin-left: auto; font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--brand); }
 
 /* Links inside running text are underlined, not just colored (WCAG 1.4.1). */
 .callout a, .points a, .contact-list a, .page-head .lead a, .boiler a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
@@ -473,7 +458,7 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
   .radar { left: 50%; top: 62%; width: 150vw; }
   .theater-bg::before { -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 62%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 80% 50% at 50% 62%, #000 10%, transparent 70%); }
   .has-theater .hud { display: none; }
-  .mixer canvas { height: 210px; }
+
   .split, .range, .callouts { grid-template-columns: 1fr; }
   .split:not(.split-center) > :first-child { position: static; }
   /* Phones: caption on top, the phone rises from the bottom and turns into a new angle for each feature. */
@@ -508,3 +493,22 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 .feature-media .device { --w: 272px; }
 
 html:has(.menu[open]) { overflow: hidden; }
+
+/* ── Listen uninterrupted: one line and a small chip ───────────────────────────────────────────────────────── */
+.listen { text-align: center; }
+.listen .lead { margin: 16px auto 0; }
+.listen-chip { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 26px; padding: 10px 16px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06); font-size: 14px; font-weight: 600; }
+.lc-part { display: inline-flex; align-items: center; gap: 8px; color: var(--text); }
+.lc-talk { color: var(--talk); }
+.lc-plus { color: var(--faint); font-weight: 400; }
+.lc-eq, .lc-wave { display: inline-flex; align-items: center; gap: 2px; height: 16px; }
+.lc-eq i, .lc-wave i { width: 3px; height: 100%; border-radius: 2px; background: currentColor; transform-origin: center; animation: eq 1s ease-in-out infinite; }
+.lc-eq i { background: var(--brand); }
+.lc-eq i:nth-child(2), .lc-wave i:nth-child(2) { animation-delay: -0.3s; }
+.lc-eq i:nth-child(3), .lc-wave i:nth-child(3) { animation-delay: -0.6s; }
+.lc-eq i:nth-child(4), .lc-wave i:nth-child(4) { animation-delay: -0.15s; }
+.lc-wave i { animation-duration: 0.7s; }
+@keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+/* Rendering: below-the-fold sections and the footer are laid out only as they come near the screen. */
+.section, .site-footer { content-visibility: auto; contain-intrinsic-size: auto 760px; }

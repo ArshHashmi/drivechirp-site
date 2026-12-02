@@ -32,7 +32,7 @@
       { y: 0, s: 1, rx: 8, ry: 14, rz: 0 },
     ],
     narrow: [
-      { y: 18, s: 1.3, rx: 4, ry: -8, rz: 0 },
+      { y: 14, s: 1.1, rx: 4, ry: -6, rz: 0 },
       { y: 0, s: 1, rx: 8, ry: 14, rz: -2 },
       { y: 0, s: 0.98, rx: 10, ry: -16, rz: 2 },
       { y: 0, s: 1, rx: 4, ry: 16, rz: -2 },
@@ -46,14 +46,20 @@
   const t0 = performance.now();
 
   const loaded = new WeakSet();
-  const load = (v) => { if (!loaded.has(v)) { loaded.add(v); v.preload = 'auto'; v.load(); } };
+  const load = (v) => {
+    if (loaded.has(v)) return;
+    loaded.add(v);
+    if (v.dataset.poster) v.poster = v.dataset.poster;
+    if (v.preload === 'none') { v.preload = 'auto'; v.load(); }
+  };
+  const posterOnly = (v) => { if (v && v.dataset.poster && !v.poster) v.poster = v.dataset.poster; };
   function setActive(i) {
     active = i;
     clips.forEach((v, k) => {
       v.classList.toggle('is-on', k === i);
       if (k === i) { load(v); if (k) v.currentTime = 0; if (!still.matches) v.play().catch(() => {}); } else v.pause();
     });
-    if (clips[i + 1]) load(clips[i + 1]);
+    posterOnly(clips[i + 1]);
   }
 
   function frame(now) {
@@ -69,7 +75,8 @@
     if (i !== active) setActive(i);
 
     // Copy: hero at step 0, caption k at step k. Each holds near its step and slides/fades between.
-    const vis = (d) => 1 - smooth(clamp((Math.abs(d) - 0.16) / 0.32, 0, 1));
+    const [hold, ramp] = wide.matches ? [0.16, 0.32] : [0.26, 0.22];
+    const vis = (d) => 1 - smooth(clamp((Math.abs(d) - hold) / ramp, 0, 1));
     const place = (el, d) => {
       const o = vis(d);
       el.style.opacity = o.toFixed(3);
@@ -86,7 +93,9 @@
     // Phone: hold each pose through the middle of its step, swing between them.
     const poses = wide.matches ? POSES.wide : POSES.narrow;
     const a = Math.floor(p), b = Math.min(n, a + 1);
-    const f = smooth(clamp((p - a - 0.2) / 0.6, 0, 1));
+    const f = wide.matches ? smooth(clamp((p - a - 0.2) / 0.6, 0, 1)) : smooth(clamp((p - a - 0.3) / 0.4, 0, 1));
+    // Start loading the next clip once the visitor heads toward it.
+    if (p - i > 0.12 && clips[i + 1]) load(clips[i + 1]);
     let moving = false;
     for (const k of Object.keys(P)) {
       // Reduced motion: no angles, but the hero still shows the top half and the features the whole phone.
@@ -106,6 +115,31 @@
     if (moving || !still.matches) raf = requestAnimationFrame(frame);
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+  // Phones: when a scroll comes to rest between two features, glide to the nearer one in the direction you were
+  // going, so the caption is always readable. Never while a finger is down; instant with reduced motion.
+  let touching = false, lastY = scrollY, dir = 0, settleTimer = 0;
+  function settle() {
+    if (wide.matches || touching) return;
+    const r = root.getBoundingClientRect();
+    const n = caps.length;
+    const step = Math.max(1, (r.height - innerHeight) / n);
+    const p = -r.top / step;
+    if (p <= 0.02 || p >= n - 0.02) return;
+    let target = dir > 0 ? Math.ceil(p - 0.18) : dir < 0 ? Math.floor(p + 0.18) : Math.round(p);
+    target = clamp(target, 0, n);
+    const top = Math.round(scrollY + r.top + target * step);
+    if (Math.abs(scrollY - top) > 3) window.scrollTo({ top, behavior: still.matches ? 'auto' : 'smooth' });
+  }
+  addEventListener('touchstart', () => { touching = true; }, { passive: true });
+  addEventListener('touchend', () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 160); }, { passive: true });
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y !== lastY) dir = Math.sign(y - lastY);
+    lastY = y;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 160);
+  }, { passive: true });
 
   root.addEventListener('pointermove', (e) => {
     const r = root.querySelector('.theater-stage').getBoundingClientRect();

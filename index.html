@@ -11,13 +11,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#121212">
-<script src="/js/guard.js"></script>
+<script src="/js/guard.js?v=265c3dbe02"></script>
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/fonts/Figtree_700Bold.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="preload" href="/fonts/Figtree_700Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=a6e7e9f4fb">
 <!-- /site:head -->
-<link rel="preload" href="/fonts/Figtree_600SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="/media/drive.webp" as="image" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Chirp">
 <meta property="og:title" content="Chirp: Proximity chat for cars">
@@ -28,15 +28,14 @@
 <!-- site:jsonld -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Hashworks Development LLC","url":"https://drivechirp.com","email":"support@drivechirp.com","telephone":"(347) 926-3242","address":{"@type":"PostalAddress","streetAddress":"418 Broadway, Ste N","addressLocality":"Albany","addressRegion":"NY","postalCode":"12207","addressCountry":"US"}},{"@type":"MobileApplication","name":"Chirp: Proximity Chat for Cars","operatingSystem":"iOS","applicationCategory":"SocialNetworkingApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Hashworks Development LLC"}}]}</script>
 <!-- /site:jsonld -->
-<script src="/js/theater.js" defer></script>
-<script src="/js/music.js" defer></script>
+<script src="/js/theater.js?v=6506c086a4" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <!-- site:header -->
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Chirp, home"><img src="/img/icon.jpg" width="28" height="28" alt=""><span class="wordmark" aria-hidden="true">chirp.</span></a>
+    <a class="brand" href="/" aria-label="Chirp, home"><img decoding="async" src="/img/icon.webp" width="28" height="28" alt=""><span class="wordmark" aria-hidden="true">chirp.</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/features">Features</a>
       <a href="/clubs">Clubs</a>
@@ -116,12 +115,12 @@
         <div class="device" data-device>
           <div class="device-frame"><span class="device-volume v1"></span><span class="device-volume v2"></span>
             <div class="device-bezel"><div class="device-screen" role="img" aria-label="Screen recordings of Chirp: driving live in Public down the Arroyo Seco Parkway with three friends nearby, then each feature in turn.">
-              <video class="is-on" data-clip muted loop playsinline autoplay preload="auto" poster="/media/drive.jpg" width="720" height="1566" aria-hidden="true"><source src="/media/drive.mp4" type="video/mp4"></video>
-              <video data-clip muted loop playsinline preload="none" poster="/media/public.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/public.mp4" type="video/mp4"></video>
-              <video data-clip muted loop playsinline preload="none" poster="/media/circle.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/circle.mp4" type="video/mp4"></video>
-              <video data-clip muted loop playsinline preload="none" poster="/media/talk.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/talk.mp4" type="video/mp4"></video>
-              <video data-clip muted loop playsinline preload="none" poster="/media/garage.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/garage.mp4" type="video/mp4"></video>
-              <video data-clip muted loop playsinline preload="none" poster="/media/activity.jpg" width="600" height="1305" aria-hidden="true"><source src="/media/activity.mp4" type="video/mp4"></video>
+              <video class="is-on" data-clip muted loop playsinline autoplay preload="auto" poster="/media/drive.webp" width="720" height="1566" aria-hidden="true"><source src="/media/drive.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" poster="/media/public.webp" width="600" height="1305" aria-hidden="true"><source src="/media/public.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" data-poster="/media/circle.webp" width="600" height="1305" aria-hidden="true"><source src="/media/circle.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" data-poster="/media/talk.webp" width="600" height="1305" aria-hidden="true"><source src="/media/talk.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" data-poster="/media/garage.webp" width="600" height="1305" aria-hidden="true"><source src="/media/garage.mp4" type="video/mp4"></video>
+              <video data-clip muted loop playsinline preload="none" data-poster="/media/activity.webp" width="600" height="1305" aria-hidden="true"><source src="/media/activity.mp4" type="video/mp4"></video>
             </div></div>
           </div>
         </div>
@@ -130,29 +129,15 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="music-title">
-    <div class="wrap split split-center music">
-      <div>
-        <h2 class="h2" id="music-title">Listen uninterrupted</h2>
-        <p class="lead mt-24">Spotify, Apple Music, a podcast: it all keeps playing. When a friend talks, your music dips just enough to hear them, then comes right back.</p>
-        <fieldset class="duck" data-duck-control>
-          <legend>Lower music when someone talks</legend>
-          <div class="duck-options">
-            <label><input type="radio" name="duck" value="0.6"><span>A little</span></label>
-            <label><input type="radio" name="duck" value="0.35" checked><span>More</span></label>
-            <label><input type="radio" name="duck" value="0.12"><span>Most</span></label>
-          </div>
-        </fieldset>
-        <p class="fine mt-24">Works with CarPlay and Bluetooth. Voice plays through your car’s speakers.</p>
+  <section class="section listen" aria-labelledby="music-title">
+    <div class="wrap">
+      <div class="listen-chip" aria-hidden="true">
+        <span class="lc-part"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M9 18.5V5.5l11-2.5v12.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18.5" r="3" fill="currentColor"/><circle cx="17.5" cy="15.5" r="3" fill="currentColor"/></svg><span class="lc-eq"><i></i><i></i><i></i><i></i></span>Music</span>
+        <span class="lc-plus">+</span>
+        <span class="lc-part lc-talk"><span class="lc-wave"><i></i><i></i><i></i><i></i></span>Talking</span>
       </div>
-      <figure class="mixer" data-mixer>
-        <canvas role="img" aria-label="Two audio tracks scrolling past: your music, and a friend’s voice. Each time the friend talks, the music track dips, then comes back up."></canvas>
-        <figcaption class="mixer-legend" aria-hidden="true">
-          <span><i class="lg-music"></i>Night Drive · your playlist</span>
-          <span><i class="lg-voice"></i>Mia · “Exit’s coming up on the right”</span>
-          <span class="mixer-gain num" data-gain>0 dB</span>
-        </figcaption>
-      </figure>
+      <h2 class="h2" id="music-title">Listen uninterrupted</h2>
+      <p class="lead">Your music keeps playing while you talk. When a friend speaks, it dips just enough to hear them, then comes right back.</p>
     </div>
   </section>
 
@@ -161,11 +146,11 @@
       <h2 class="h2 section-head center-head" id="inside-title">Everything else, one tap away</h2>
       <div class="fan">
         <figure>
-          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-leaderboard.jpg" width="660" height="1446" loading="lazy" alt="The leaderboard: friends ranked by distance driven, with their cars"></div></div></div></div>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img decoding="async" src="/img/screen-leaderboard.webp" width="660" height="1446" loading="lazy" alt="The leaderboard: friends ranked by distance driven, with their cars"></div></div></div></div>
           <figcaption><b>Leaderboards</b>Distance, drives and time, for this week or all time.</figcaption>
         </figure>
         <figure>
-          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img src="/img/screen-social.jpg" width="660" height="1446" loading="lazy" alt="The Social tab: friends, circles, a club and a friend’s shared drive"></div></div></div></div>
+          <div class="device"><div class="device-frame"><div class="device-bezel"><div class="device-screen"><img decoding="async" src="/img/screen-social.webp" width="660" height="1446" loading="lazy" alt="The Social tab: friends, circles, a club and a friend’s shared drive"></div></div></div></div>
           <figcaption><b>Friends, circles, clubs</b>Everyone you drive with, in one place.</figcaption>
         </figure>
       </div>
@@ -220,7 +205,7 @@
   <section class="section" aria-labelledby="clubs-title">
     <div class="wrap split split-center">
       <div class="club-photo">
-        <img src="/img/photo-meet.jpg" srcset="/img/photo-meet-sm.jpg 760w, /img/photo-meet.jpg 1400w" sizes="(max-width: 860px) 92vw, 46vw" width="1400" height="1738" loading="lazy" alt="A parked car meet at night, with Chirp open on a phone">
+        <img decoding="async" src="/img/photo-meet.webp" srcset="/img/photo-meet-sm.webp 760w, /img/photo-meet.webp 1400w" sizes="(max-width: 860px) 92vw, 46vw" width="1400" height="1738" loading="lazy" alt="A parked car meet at night, with Chirp open on a phone">
       </div>
       <div>
         <h2 class="h2" id="clubs-title">Bring the whole club</h2>
@@ -237,7 +222,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="brand" href="/" aria-label="Chirp, home"><img src="/img/icon.jpg" width="28" height="28" alt=""><span class="wordmark" aria-hidden="true">chirp.</span></a>
+        <a class="brand" href="/" aria-label="Chirp, home"><img decoding="async" src="/img/icon.webp" width="28" height="28" alt=""><span class="wordmark" aria-hidden="true">chirp.</span></a>
       </div>
       <nav aria-label="Chirp">
         <h2>Chirp</h2>
