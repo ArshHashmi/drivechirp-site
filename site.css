@@ -97,7 +97,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; text-wrap: balance; }
 .menu[open] summary span { background: transparent; }
 .menu[open] summary span::before { transform: translateY(6px) rotate(45deg); }
 .menu[open] summary span::after { transform: translateY(-6px) rotate(-45deg); }
-.menu-panel { position: fixed; inset: 60px 0 0; background: var(--bg); padding: 8px var(--gutter) 32px; display: flex; flex-direction: column; overflow-y: auto; }
+.menu-panel { position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 60px); background: var(--bg); padding: 8px var(--gutter) 32px; display: flex; flex-direction: column; overflow-y: auto; }
 .menu-panel a:not(.btn) { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .menu-panel .btn { margin-top: 24px; }
 
@@ -469,7 +469,7 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
   .t-hero .actions { justify-content: center; margin-top: 18px; }
   .t-cap h2 { font-size: 30px; }
   .t-cap p { font-size: 16px; margin: 10px auto 0; max-width: 22em; }
-  .has-theater .theater-stage { --w: min(76vw, calc((100svh - 60px - max(206px, 26svh) - 5svh) / 2.174)); align-items: center; padding-bottom: 2svh; }
+  .has-theater .theater-stage { --w: min(86vw, 360px); align-items: start; padding-top: 1svh; }
   .radar { left: 50%; top: 62%; width: 150vw; }
   .theater-bg::before { -webkit-mask-image: radial-gradient(ellipse 80% 50% at 50% 62%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse 80% 50% at 50% 62%, #000 10%, transparent 70%); }
   .has-theater .hud { display: none; }
@@ -506,3 +506,5 @@ input[type='range']:focus-visible::-moz-range-thumb { outline: 2px solid var(--b
 
 .asset .device { --w: 150px; }
 .feature-media .device { --w: 272px; }
+
+html:has(.menu[open]) { overflow: hidden; }
